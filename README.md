@@ -8,6 +8,14 @@ My MSc Data Science dissertation research compares three ways of simplifying hig
 
 ![Three maps of 12,000 handwritten digits. PCA overlaps the digits, while t-SNE and UMAP form separate groups](charts/maps.png)
 
+## Where this is useful
+
+The same methods are used to explore customer segments, survey answers, medical images and text. They produce attractive maps, which is the danger: people trust a clear picture even when it is misleading.
+
+The challenge was making the comparison fair. Each method has its own settings, the datasets range from 400 to 12,000 images, and one change in scaling can hide the effect you are trying to measure.
+
+**Skills shown:** Python, scikit-learn, UMAP, clustering, choosing the right measure, designing and checking experiments
+
 ## Key findings
 
 1. **t-SNE kept local structure best on every dataset**, with trustworthiness from 0.894 to 0.989.
