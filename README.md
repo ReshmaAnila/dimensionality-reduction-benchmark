@@ -14,7 +14,7 @@ My MSc Data Science dissertation research compares three ways of simplifying hig
 2. **UMAP kept overall neighbourhoods best.** It had the highest continuity in every like-for-like comparison, from 0.918 to 0.980.
 3. **PCA is a fast first step, not a good 2D map.** Its trustworthiness was only 0.673 to 0.862.
 4. **Faces in real photos were hardest.** On LFW, clustering the t-SNE map gave negative silhouette scores, so there were no clear groups.
-5. **Neat clusters are not always correct.** In my re-run, UMAP after PCA matched the real digits best, but its agreement score (ARI) was still only 0.643 out of 1.
+5. **Neat clusters are not always correct.** In the re-run, UMAP after PCA matched the real digits best, but its agreement score (ARI) was still only 0.643 out of 1.
 
 ![Dot chart: t-SNE has the highest trustworthiness on all five datasets and PCA the lowest](charts/trustworthiness.png)
 
@@ -48,9 +48,9 @@ My MSc Data Science dissertation research compares three ways of simplifying hig
 
 *Trustworthiness* asks whether points that look close really are close. *Continuity* asks whether close points stay close. Both use 5 neighbours.
 
-## What I corrected afterwards
+## Corrections made after the dissertation
 
-I later reviewed the notebooks and re-ran the MNIST tests on new random samples with [one consistent set of measures](src/metrics.py).
+The notebooks were reviewed later, and the MNIST tests were re-run on new random samples with [one consistent set of measures](src/metrics.py).
 
 - **A wrong continuity value.** The 12K notebook reports 0.0135 for PCA. That number is neighbour overlap, a different and much stricter measure. In the re-run, PCA scored 0.942 for continuity and 0.0145 for overlap.
 - **Different scaling.** The 3K and 6K notebooks use min-max scaling, and 12K uses standard scaling. [Testing both](results/scaling_check.csv) on the same images moved PCA from 0.740 to 0.671. The lower 12K scores are therefore mostly due to scaling, not size.
