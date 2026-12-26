@@ -2,27 +2,19 @@
 
 [![Tests](https://github.com/ReshmaAnila/dimensionality-reduction-benchmark/actions/workflows/tests.yml/badge.svg)](https://github.com/ReshmaAnila/dimensionality-reduction-benchmark/actions/workflows/tests.yml)
 
-**When you squeeze thousands of image pixels into a 2D map, which method can you trust?**
+This is the research from my MSc Data Science dissertation. It compares three ways of squeezing complicated data into a 2D picture (PCA, t-SNE and UMAP) on handwritten digits and photos of faces.
 
-My MSc Data Science dissertation research compares three ways of simplifying high-dimensional data on handwritten digits (MNIST) and faces (LFW and Olivetti), using **Python, scikit-learn, UMAP and HDBSCAN**.
+People use these pictures to explore things like customer groups, survey answers and medical images. They can look very convincing even when they're wrong, so the question here is how much of the original structure each one keeps.
 
 ![Three maps of 12,000 handwritten digits. PCA overlaps the digits, while t-SNE and UMAP form separate groups](charts/maps.png)
 
-## Where this is useful
+## Summary of results
 
-The same methods are used to explore customer segments, survey answers, medical images and text. They produce attractive maps, which is the danger: people trust a clear picture even when it is misleading.
-
-The challenge was making the comparison fair. Each method has its own settings, the datasets range from 400 to 12,000 images, and one change in scaling can hide the effect you are trying to measure.
-
-**Skills shown:** Python, scikit-learn, UMAP, clustering, choosing the right measure, designing and checking experiments
-
-## Key findings
-
-1. **t-SNE kept local structure best on every dataset**, with trustworthiness from 0.894 to 0.989.
-2. **UMAP kept overall neighbourhoods best.** It had the highest continuity in every like-for-like comparison, from 0.918 to 0.980.
-3. **PCA is a fast first step, not a good 2D map.** Its trustworthiness was only 0.673 to 0.862.
-4. **Faces in real photos were hardest.** On LFW, clustering the t-SNE map gave negative silhouette scores, so there were no clear groups.
-5. **Neat clusters are not always correct.** In the re-run, UMAP after PCA matched the real digits best, but its agreement score (ARI) was still only 0.643 out of 1.
+1. t-SNE kept local structure best on every dataset, with trustworthiness from 0.894 to 0.989.
+2. UMAP kept overall neighbourhoods best. It had the highest continuity in every like-for-like comparison, from 0.918 to 0.980.
+3. PCA is a fast first step, not a good 2D map. Its trustworthiness was only 0.673 to 0.862.
+4. Faces in real photos were hardest. On LFW, clustering the t-SNE map gave negative silhouette scores, so there were no clear groups.
+5. A tidy-looking map can still be wrong. In the re-run, UMAP after PCA matched the real digits best, but its agreement score (ARI) was only 0.643 out of 1.
 
 ![Dot chart: t-SNE has the highest trustworthiness on all five datasets and PCA the lowest](charts/trustworthiness.png)
 
@@ -60,9 +52,9 @@ The challenge was making the comparison fair. Each method has its own settings, 
 
 The notebooks were reviewed later, and the MNIST tests were re-run on new random samples with [one consistent set of measures](src/metrics.py).
 
-- **A wrong continuity value.** The 12K notebook reports 0.0135 for PCA. That number is neighbour overlap, a different and much stricter measure. In the re-run, PCA scored 0.942 for continuity and 0.0145 for overlap.
-- **Different scaling.** The 3K and 6K notebooks use min-max scaling, and 12K uses standard scaling. [Testing both](results/scaling_check.csv) on the same images moved PCA from 0.740 to 0.671. The lower 12K scores are therefore mostly due to scaling, not size.
-- **Untested digit clusters.** The original MNIST files had no digit labels. The re-run uses labels, so clusters are now checked against real digits.
+- A wrong continuity value. The 12K notebook reports 0.0135 for PCA. That number is neighbour overlap, a different and much stricter measure. In the re-run, PCA scored 0.942 for continuity and 0.0145 for overlap.
+- Different scaling. The 3K and 6K notebooks use min-max scaling, and 12K uses standard scaling. [Testing both](results/scaling_check.csv) on the same images moved PCA from 0.740 to 0.671. The lower 12K scores are therefore mostly due to scaling, not size.
+- Untested digit clusters. The original MNIST files had no digit labels. The re-run uses labels, so clusters are now checked against real digits.
 
 The re-run otherwise agreed with the original results. For example, t-SNE scored 0.983 on 12,000 images both times. See the [re-run results](results/mnist_rerun.csv).
 
@@ -96,8 +88,8 @@ To run the tests: `pip install pytest`, then `pytest`.
 
 ## Data
 
-- **MNIST:** Y. LeCun, C. Cortes and C. Burges
-- **Labelled Faces in the Wild:** University of Massachusetts, Amherst
-- **Olivetti faces:** AT&T Laboratories Cambridge
+- MNIST: Y. LeCun, C. Cortes and C. Burges
+- Labelled Faces in the Wild: University of Massachusetts, Amherst
+- Olivetti faces: AT&T Laboratories Cambridge
 
 No datasets or photos of individual people are included in this repository.
