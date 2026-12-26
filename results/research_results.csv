@@ -1,0 +1,16 @@
+dataset,images,features,scaling,method,trustworthiness,continuity,note
+MNIST 3K,3000,784,min-max,PCA,0.7436,0.9250,
+MNIST 3K,3000,784,min-max,t-SNE,0.9864,0.9713,
+MNIST 3K,3000,784,min-max,UMAP,0.9596,0.9722,
+MNIST 6K,6000,784,min-max,PCA,0.7379,0.9339,
+MNIST 6K,6000,784,min-max,t-SNE,0.9891,0.9762,
+MNIST 6K,6000,784,min-max,UMAP,0.9605,0.9780,
+MNIST 12K,12000,784,standard,PCA,0.6726,,Notebook value 0.0135 used a different formula. See README.
+MNIST 12K,12000,784,standard,t-SNE,0.9832,0.9785,
+MNIST 12K,12000,784,standard,UMAP,0.9375,0.9795,
+LFW pairs,2200,5828,standard,PCA,0.7770,0.9142,
+LFW pairs,2200,5828,standard,t-SNE,0.8944,0.8762,
+LFW pairs,2200,5828,standard,UMAP,0.8050,0.9183,
+Olivetti faces,400,4096,standard,PCA,0.8623,0.9343,
+Olivetti faces,400,4096,standard,t-SNE,0.9766,0.9603,
+Olivetti faces,400,4096,standard,UMAP,0.9707,0.9715,

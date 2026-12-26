@@ -1,0 +1,7 @@
+scaling,method,trustworthiness,continuity
+min-max,PCA,0.7398,0.9244
+min-max,t-SNE,0.9865,0.9682
+min-max,UMAP,0.9587,0.9736
+standard,PCA,0.671,0.9234
+standard,t-SNE,0.9573,0.9671
+standard,UMAP,0.9094,0.971
